@@ -1095,7 +1095,7 @@
         <div class="section-head reveal">
           <div>
             <div class="kicker">Direktori Karya &amp; Layanan</div>
-            <h2>Proyek Terpilih</h2>
+            <h2>Top Proyek</h2>
           </div>
           <div class="filters" role="group" aria-label="Filter kategori proyek">
             <button class="filter-btn active" type="button" data-filter="all">Semua (10)</button>
@@ -1795,11 +1795,13 @@
       function animTilt() {
         cRx += (tRx - cRx) * 0.14;
         cRy += (tRy - cRy) * 0.14;
+        card.style.transition = "border-color .25s ease, box-shadow .25s ease";
         card.style.transform = `perspective(800px) rotateX(${cRx.toFixed(2)}deg) rotateY(${cRy.toFixed(2)}deg)`;
         if (hovering || Math.abs(tRx - cRx) > 0.03 || Math.abs(tRy - cRy) > 0.03) {
           rafId = requestAnimationFrame(animTilt);
         } else {
           card.style.transform = "";
+          card.style.transition = "";
           rafId = 0;
         }
       }
