@@ -1615,40 +1615,44 @@
         },
       });
 
-      // Segment 2: Proyek — Falling Code Rain Columns with Trails
+      // Segment 2: Proyek — Dense Falling Code Rain Columns with Multi-Drop Trails
       setupCanvas("matrixCanvas", {
         init(w, h) {
           const glyphs = "01{}[]<>/=*+RW";
-          const cols = Math.max(16, Math.floor(w / 40));
-          return {
-            glyphs,
-            drops: Array.from({ length: cols }, (_, i) => ({
-              x: (i + 0.5) * (w / cols),
-              y: Math.random() * h,
-              sp: 0.75 + Math.random() * 1.15,
-              ci: i % 3,
-              ch: [0, 1, 2].map(() => glyphs[Math.floor(Math.random() * glyphs.length)]),
-              tick: 0,
-            })),
-          };
+          const cols = Math.max(24, Math.floor(w / 22));
+          const drops = [];
+          for (let i = 0; i < cols; i++) {
+            const x = (i + 0.5) * (w / cols);
+            for (let s = 0; s < 2; s++) {
+              drops.push({
+                x,
+                y: Math.random() * (h + 120) - 60,
+                sp: 0.9 + Math.random() * 1.4,
+                ci: (i + s) % 3,
+                ch: [0, 1, 2, 3, 4].map(() => glyphs[Math.floor(Math.random() * glyphs.length)]),
+                tick: Math.floor(Math.random() * 12),
+              });
+            }
+          }
+          return { glyphs, drops };
         },
         frame(ctx, w, h, st) {
           const colors = pal();
-          const baseA = isLight() ? 0.48 : 0.38;
+          const baseA = isLight() ? 0.56 : 0.48;
           ctx.clearRect(0, 0, w, h);
-          ctx.font = "700 16px 'JetBrains Mono', monospace";
+          ctx.font = "700 15px 'JetBrains Mono', monospace";
           for (const d of st.drops) {
             d.y += d.sp;
             d.tick++;
-            if (d.tick % 14 === 0) {
-              d.ch[2] = d.ch[1]; d.ch[1] = d.ch[0];
+            if (d.tick % 10 === 0) {
+              for (let k = 4; k > 0; k--) d.ch[k] = d.ch[k - 1];
               d.ch[0] = st.glyphs[Math.floor(Math.random() * st.glyphs.length)];
             }
-            if (d.y > h + 56) d.y = -20;
+            if (d.y > h + 95) d.y = -20;
             ctx.fillStyle = colors[d.ci];
-            for (let k = 0; k < 3; k++) {
-              ctx.globalAlpha = baseA * (1 - k * 0.32);
-              ctx.fillText(d.ch[k], d.x, d.y - k * 20);
+            for (let k = 0; k < 5; k++) {
+              ctx.globalAlpha = baseA * (1 - k * 0.2);
+              ctx.fillText(d.ch[k], d.x, d.y - k * 19);
             }
           }
         },
