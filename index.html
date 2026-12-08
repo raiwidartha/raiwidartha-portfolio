@@ -2216,16 +2216,33 @@
       }
     });
 
-    // Scroll reveal observer
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("in");
-          io.unobserve(en.target);
+    // Scroll reveal observer + scroll/timeout safety net (never stay hidden)
+    const revealEls = Array.from(document.querySelectorAll(".reveal:not(.in)"));
+    function revealVisible() {
+      const limit = (window.innerHeight || 800) + 120;
+      revealEls.forEach((el) => {
+        if (!el.classList.contains("in") && el.getBoundingClientRect().top < limit) {
+          el.classList.add("in");
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
+    }
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("in"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: "0px 0px 100px 0px", threshold: 0.01 });
+      revealEls.forEach((el) => io.observe(el));
+      window.addEventListener("scroll", revealVisible, { passive: true });
+      window.addEventListener("hashchange", () => setTimeout(revealVisible, 120));
+      setTimeout(revealVisible, 400);
+      setTimeout(revealVisible, 1200);
+    }
 
     // Project filters
     const buttons = document.querySelectorAll(".filter-btn");
