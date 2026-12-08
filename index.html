@@ -1754,6 +1754,7 @@
       en: '<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" style="border-radius:2px"><rect width="16" height="12" fill="#b91c1c"/><rect y="1.7" width="16" height="1.7" fill="#fff"/><rect y="5.1" width="16" height="1.7" fill="#fff"/><rect y="8.5" width="16" height="1.7" fill="#fff"/><rect width="7" height="6.8" fill="#1d4ed8"/></svg><span>EN</span>'
     };
     const langBtn = document.getElementById("langToggle");
+    let termReady = false;
     let currentLang = (() => { try { return localStorage.getItem("rwk_lang_v2") === "id" ? "id" : "en"; } catch { return "en"; } })();
     function setLang(l) {
       currentLang = l === "id" ? "id" : "en";
@@ -1769,7 +1770,7 @@
       const closeBtn = document.getElementById("closeModal");
       if (closeBtn) closeBtn.innerHTML = (currentLang === "en" ? "Close" : "Tutup") + " &times;";
       updateThemeLabel();
-      if (typeof renderTerm === "function") renderTerm(activeTerm);
+      if (termReady) renderTerm(activeTerm);
       try { localStorage.setItem("rwk_lang_v2", currentLang); } catch {}
     }
     langBtn?.addEventListener("click", () => setLang(currentLang === "id" ? "en" : "id"));
@@ -2037,6 +2038,7 @@
     document.querySelectorAll(".term-tab").forEach((b) => {
       b.addEventListener("click", () => renderTerm(b.dataset.term));
     });
+    termReady = true;
     renderTerm("status");
 
     // Rotating role ticker
