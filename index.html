@@ -1215,6 +1215,7 @@
               </span>
               <div class="term-tabs" role="tablist">
                 <button class="term-tab active" type="button" data-term="status">status</button>
+                <button class="term-tab" type="button" data-term="projects">projects</button>
                 <button class="term-tab" type="button" data-term="live">live</button>
                 <button class="term-tab" type="button" data-term="stack">stack</button>
                 <button class="term-tab" type="button" data-term="contact">contact</button>
@@ -2013,13 +2014,17 @@
           ? `<div class="term-row"><b>handle</b><span>raiwidartha</span></div><div class="term-row"><b>location</b><span>Bali, Indonesia</span></div><div class="term-row"><b>projects</b><span>10 (2 live, 3 priv, 5 oss)</span></div><div class="term-row"><b>focus</b><span>Mobile, Web &amp; AI</span></div>`
           : `<div class="term-row"><b>handle</b><span>raiwidartha</span></div><div class="term-row"><b>lokasi</b><span>Bali, Indonesia</span></div><div class="term-row"><b>proyek</b><span>10 (2 live, 3 priv, 5 oss)</span></div><div class="term-row"><b>fokus</b><span>Mobile, Web &amp; AI</span></div>`
       },
+      projects: {
+        cmd: "$ rai projects --all",
+        html: () => `<div class="term-row"><b>live</b><span>SubGate, Strict Quiz Web</span></div><div class="term-row"><b>private</b><span>VoxLuna-AI, Kakao Assistant, Asisten Tani Pintar</span></div><div class="term-row"><b>public</b><span>Mi TV Launcher, KMS_SAWIT, S.A.R, Cash-Flow, SCB-WEB</span></div>`
+      },
       live: {
         cmd: "$ rai projects --live",
         html: () => `<div class="term-row"><b>01 LIVE</b><a href="https://subgate.web.id" target="_blank" rel="noopener">subgate.web.id</a></div><div class="term-row"><b>02 LIVE</b><a href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener">quizapp.raiwidartha.my.id</a></div>`
       },
       stack: {
         cmd: "$ rai stack --list",
-        html: () => `<div class="term-row"><b>mobile</b><span>Flutter, Kotlin, React Native</span></div><div class="term-row"><b>web</b><span>React, TypeScript, Tailwind</span></div><div class="term-row"><b>backend</b><span>Laravel, Django, FastAPI</span></div><div class="term-row"><b>ai</b><span>Gemini, STT/TTS, Vision</span></div>`
+        html: () => `<div class="term-row"><b>mobile</b><span>Flutter, Kotlin, React Native</span></div><div class="term-row"><b>web</b><span>React, TypeScript, Tailwind</span></div><div class="term-row"><b>backend</b><span>Laravel, Django, FastAPI</span></div><div class="term-row"><b>data &amp; tools</b><span>MySQL, SQLite, Nginx, Git, Figma</span></div><div class="term-row"><b>ai</b><span>Gemini, STT/TTS, Vision</span></div>`
       },
       contact: {
         cmd: "$ rai contact",
