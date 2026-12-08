@@ -985,9 +985,13 @@
       .nav { gap: 10px; }
       .nav a.hide-sm { display: none; }
     }
-    @media (max-width: 520px) {
-      #cmdOpenBtn { display: none; }
-      .brand span:last-child { font-size: 14px; }
+    @media (max-width: 640px) {
+      .topbar-in { gap: 10px; }
+      .brand { font-size: 14px; min-width: 0; }
+      .brand span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nav { gap: 8px; flex-shrink: 0; }
+      .nav .hide-xs, #cmdOpenBtn { display: none; }
+      .theme-btn { padding: 6px 9px; font-size: 11.5px; white-space: nowrap; }
     }
   </style>
 </head>
@@ -1005,10 +1009,10 @@
         <a class="hide-sm" href="#proyek" data-i18n="nav_projects">Proyek</a>
         <a class="hide-sm" href="#ekosistem" data-i18n="nav_stack">Stack</a>
         <a class="hide-sm" href="#profil" data-i18n="nav_profile">Profil</a>
-        <a href="https://github.com/raiwidartha" target="_blank" rel="noopener">GitHub</a>
+        <a class="hide-xs" href="https://github.com/raiwidartha" target="_blank" rel="noopener">GitHub</a>
         <button class="theme-btn" id="cmdOpenBtn" type="button" title="Command Palette (Ctrl+K)">Ctrl+K</button>
         <button class="theme-btn" id="langToggle" type="button" aria-label="Switch language" style="display:inline-flex;align-items:center;gap:6px"></button>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Ubah tema">Tema: Gelap</button>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Ubah tema" style="display:inline-flex;align-items:center;gap:6px"></button>
       </nav>
     </div>
   </header>
@@ -1505,10 +1509,15 @@
       updateThemeLabel();
       try { localStorage.setItem("rwk_theme_v2", t); } catch {}
     }
+    const THEME_ICONS = {
+      dark: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      light: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+    };
     function updateThemeLabel() {
       const dark = html.getAttribute("data-theme") !== "light";
       const isEn = currentLang === "en";
-      toggle.textContent = isEn ? (dark ? "Theme: Dark" : "Theme: Light") : (dark ? "Tema: Gelap" : "Tema: Terang");
+      const lbl = isEn ? (dark ? "Dark" : "Light") : (dark ? "Gelap" : "Terang");
+      toggle.innerHTML = (dark ? THEME_ICONS.dark : THEME_ICONS.light) + `<span>${lbl}</span>`;
     }
 
     const I18N = {
