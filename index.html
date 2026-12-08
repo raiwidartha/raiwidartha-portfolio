@@ -297,6 +297,70 @@
     .btn .arr { transition: transform .22s var(--ease); }
     .btn:hover .arr { transform: translate(2px, -2px); }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.72);
+    }
+    .term-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 32%, color-mix(in srgb, var(--accent) 12%, transparent) 48%, transparent 64%);
+      transform: translateX(-75%);
+      animation: sweep 6s var(--ease) 1.5s infinite;
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+    .term-dots { display: inline-flex; gap: 6px; }
+    .term-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .term-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .term-tab {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .18s var(--ease);
+    }
+    .term-tab.active, .term-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .term-body {
+      padding: 16px 18px 18px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      min-height: 186px;
+      color: var(--ink);
+    }
+    .term-cmd { color: var(--accent); margin-bottom: 8px; }
+    .term-out { color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .term-out a { color: var(--sky); text-decoration: underline; }
+    .term-out b { color: var(--ink); font-weight: 600; }
+
     .meta-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -974,11 +1038,78 @@
       .pulse-dot::after, .featured::after, .marquee-track, .caret { animation: none; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+    }
     @media (max-width: 820px) {
       .hero { padding: 52px 0 38px; }
       .section { padding: 42px 0; }
       .hero-canvas, .seg-canvas { opacity: 0.34 !important; }
-      .meta-strip { grid-template-columns: 1fr; gap: 12px; }
+      .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.72);
+    }
+    .term-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 32%, color-mix(in srgb, var(--accent) 12%, transparent) 48%, transparent 64%);
+      transform: translateX(-75%);
+      animation: sweep 6s var(--ease) 1.5s infinite;
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+    .term-dots { display: inline-flex; gap: 6px; }
+    .term-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .term-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .term-tab {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .18s var(--ease);
+    }
+    .term-tab.active, .term-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .term-body {
+      padding: 16px 18px 18px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      min-height: 186px;
+      color: var(--ink);
+    }
+    .term-cmd { color: var(--accent); margin-bottom: 8px; }
+    .term-out { color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .term-out a { color: var(--sky); text-decoration: underline; }
+    .term-out b { color: var(--ink); font-weight: 600; }
+
+    .meta-strip { grid-template-columns: 1fr; gap: 12px; }
       .featured { grid-template-columns: 1fr; padding: 22px; }
       .featured-box { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 16px; }
       .project-grid { grid-template-columns: 1fr; }
@@ -1037,28 +1168,52 @@
     <section class="hero">
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="wrap">
-        <div class="hero-top reveal in">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Bali, Indonesia &middot; Portfolio &amp; App Index</span>
-        </div>
-        <h1>
-          <span class="w"><i style="--i:0">Rai</i></span>
-          <span class="w"><i style="--i:1" class="hero-name-accent">Widartha</i></span>
-          <span class="w"><i style="--i:2">Kesuma</i></span>
-        </h1>
-        <div class="role-line reveal in" style="--d:120ms">
-          <span>&gt;_</span>
-          <span class="role-word" id="roleWord">Software Engineer</span>
-          <span class="caret" aria-hidden="true"></span>
-        </div>
-        <p class="lead reveal in" style="--d:170ms" data-i18n="hero_lead">
-          Merancang dan membangun aplikasi web, mobile, sistem ujian, serta tooling berbasis AI. Halaman ini menjadi direktori proyek aktif maupun open-source.
-        </p>
-        <div class="hero-actions reveal in" style="--d:220ms">
-          <a class="btn primary" href="https://subgate.web.id" target="_blank" rel="noopener"><span data-i18n="cta_subgate">Buka SubGate</span> <span class="arr">&nearr;</span></a>
-          <a class="btn" href="#proyek"><span data-i18n="cta_projects">Lihat Proyek</span> (<span id="countLabel">10</span>)</a>
-          <a class="btn" href="https://github.com/raiwidartha" target="_blank" rel="noopener">GitHub <span class="arr">&nearr;</span></a>
-          <a class="btn" href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">LinkedIn <span class="arr">&nearr;</span></a>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-top reveal in">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Bali, Indonesia &middot; Portfolio &amp; App Index</span>
+            </div>
+            <h1>
+              <span class="w"><i style="--i:0">Rai</i></span>
+              <span class="w"><i style="--i:1" class="hero-name-accent">Widartha</i></span>
+              <span class="w"><i style="--i:2">Kesuma</i></span>
+            </h1>
+            <div class="role-line reveal in" style="--d:120ms">
+              <span>&gt;_</span>
+              <span class="role-word" id="roleWord">Software Engineer</span>
+              <span class="caret" aria-hidden="true"></span>
+            </div>
+            <p class="lead reveal in" style="--d:170ms" data-i18n="hero_lead">
+              Merancang dan membangun aplikasi web, mobile, sistem ujian, serta tooling berbasis AI. Halaman ini menjadi direktori proyek aktif maupun open-source.
+            </p>
+            <div class="hero-actions reveal in" style="--d:220ms">
+              <a class="btn primary" href="https://subgate.web.id" target="_blank" rel="noopener"><span data-i18n="cta_subgate">Buka SubGate</span> <span class="arr">&nearr;</span></a>
+              <a class="btn" href="#proyek"><span data-i18n="cta_projects">Lihat Proyek</span> (<span id="countLabel">10</span>)</a>
+              <a class="btn" href="https://github.com/raiwidartha" target="_blank" rel="noopener">GitHub <span class="arr">&nearr;</span></a>
+              <a class="btn" href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">LinkedIn <span class="arr">&nearr;</span></a>
+            </div>
+          </div>
+
+          <aside class="term-card reveal in" style="--d:190ms" aria-label="Interactive portfolio terminal">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true">
+                <i style="background:#ef4444"></i>
+                <i style="background:#f59e0b"></i>
+                <i style="background:#10b981"></i>
+              </span>
+              <div class="term-tabs" role="tablist">
+                <button class="term-tab active" type="button" data-term="status">status</button>
+                <button class="term-tab" type="button" data-term="live">live</button>
+                <button class="term-tab" type="button" data-term="stack">stack</button>
+                <button class="term-tab" type="button" data-term="contact">contact</button>
+              </div>
+            </div>
+            <div class="term-body">
+              <div class="term-cmd" id="termCmd">$ rai --status</div>
+              <div class="term-out" id="termOut"></div>
+            </div>
+          </aside>
         </div>
 
         <div class="meta-strip reveal in" style="--d:270ms">
@@ -1603,6 +1758,7 @@
       const closeBtn = document.getElementById("closeModal");
       if (closeBtn) closeBtn.innerHTML = (currentLang === "en" ? "Close" : "Tutup") + " &times;";
       updateThemeLabel();
+      if (typeof renderTerm === "function") renderTerm(activeTerm);
       try { localStorage.setItem("rwk_lang_v2", currentLang); } catch {}
     }
     langBtn?.addEventListener("click", () => setLang(currentLang === "id" ? "en" : "id"));
@@ -1836,6 +1992,41 @@
         },
       });
     })();
+
+    // Interactive Hero Terminal
+    const TERM_DATA = {
+      status: {
+        cmd: "$ rai --status",
+        html: () => currentLang === "en"
+          ? `<b>handle</b>   : raiwidartha\n<b>location</b> : Bali, Indonesia\n<b>projects</b> : 10 indexed (2 live, 3 private, 5 oss)\n<b>focus</b>    : Mobile, Web &amp; AI Systems`
+          : `<b>handle</b>   : raiwidartha\n<b>lokasi</b>   : Bali, Indonesia\n<b>proyek</b>   : 10 terindeks (2 live, 3 private, 5 oss)\n<b>fokus</b>    : Mobile, Web &amp; AI Systems`
+      },
+      live: {
+        cmd: "$ rai projects --live",
+        html: () => `<b>01</b> <a href="https://subgate.web.id" target="_blank" rel="noopener">https://subgate.web.id</a>       [LIVE]\n<b>02</b> <a href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener">https://quizapp.raiwidartha.my.id</a> [LIVE]`
+      },
+      stack: {
+        cmd: "$ rai stack --list",
+        html: () => `<b>mobile</b>   : Flutter, Dart, Kotlin, React Native\n<b>backend</b>  : Laravel 12, Django, FastAPI, Node.js\n<b>ai</b>       : Google Gemini, STT/TTS, Vision`
+      },
+      contact: {
+        cmd: "$ rai contact",
+        html: () => `<b>email</b>    : widarthakesuma@gmail.com\n<b>github</b>   : <a href="https://github.com/raiwidartha" target="_blank" rel="noopener">github.com/raiwidartha</a>\n<b>linkedin</b> : <a href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">linkedin.com/in/raiwidartha</a>`
+      }
+    };
+    let activeTerm = "status";
+    function renderTerm(tab) {
+      activeTerm = TERM_DATA[tab] ? tab : "status";
+      document.querySelectorAll(".term-tab").forEach((b) => b.classList.toggle("active", b.dataset.term === activeTerm));
+      const cmdEl = document.getElementById("termCmd");
+      const outEl = document.getElementById("termOut");
+      if (cmdEl) cmdEl.textContent = TERM_DATA[activeTerm].cmd;
+      if (outEl) outEl.innerHTML = TERM_DATA[activeTerm].html();
+    }
+    document.querySelectorAll(".term-tab").forEach((b) => {
+      b.addEventListener("click", () => renderTerm(b.dataset.term));
+    });
+    renderTerm("status");
 
     // Rotating role ticker
     const ROLES = ["Software Engineer", "Mobile & Web Architect", "AI App Builder"];
