@@ -1002,11 +1002,12 @@
         <span>raiwidartha.my.id</span>
       </a>
       <nav class="nav" aria-label="Navigasi utama">
-        <a class="hide-sm" href="#proyek">Proyek</a>
-        <a class="hide-sm" href="#ekosistem">Stack</a>
-        <a class="hide-sm" href="#profil">Profil</a>
+        <a class="hide-sm" href="#proyek" data-i18n="nav_projects">Proyek</a>
+        <a class="hide-sm" href="#ekosistem" data-i18n="nav_stack">Stack</a>
+        <a class="hide-sm" href="#profil" data-i18n="nav_profile">Profil</a>
         <a href="https://github.com/raiwidartha" target="_blank" rel="noopener">GitHub</a>
         <button class="theme-btn" id="cmdOpenBtn" type="button" title="Command Palette (Ctrl+K)">Ctrl+K</button>
+        <button class="theme-btn" id="langToggle" type="button" aria-label="Switch language" style="display:inline-flex;align-items:center;gap:6px"></button>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Ubah tema">Tema: Gelap</button>
       </nav>
     </div>
@@ -1030,28 +1031,28 @@
           <span class="role-word" id="roleWord">Software Engineer</span>
           <span class="caret" aria-hidden="true"></span>
         </div>
-        <p class="lead reveal in" style="--d:170ms">
+        <p class="lead reveal in" style="--d:170ms" data-i18n="hero_lead">
           Merancang dan membangun aplikasi web, mobile, sistem ujian, serta tooling berbasis AI. Halaman ini menjadi direktori proyek aktif maupun open-source.
         </p>
         <div class="hero-actions reveal in" style="--d:220ms">
-          <a class="btn primary" href="https://subgate.web.id" target="_blank" rel="noopener">Buka SubGate <span class="arr">&nearr;</span></a>
+          <a class="btn primary" href="https://subgate.web.id" target="_blank" rel="noopener"><span data-i18n="cta_subgate">Buka SubGate</span> <span class="arr">&nearr;</span></a>
           <a class="btn" href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener">Strict Quiz App <span class="arr">&nearr;</span></a>
-          <a class="btn" href="#proyek">Lihat Proyek (<span id="countLabel">10</span>)</a>
+          <a class="btn" href="#proyek"><span data-i18n="cta_projects">Lihat Proyek</span> (<span id="countLabel">10</span>)</a>
           <a class="btn" href="https://github.com/raiwidartha" target="_blank" rel="noopener">GitHub <span class="arr">&nearr;</span></a>
           <a class="btn" href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">LinkedIn <span class="arr">&nearr;</span></a>
         </div>
 
         <div class="meta-strip reveal in" style="--d:270ms">
           <div class="meta-item">
-            <span>Fokus</span>
+            <span data-i18n="meta_focus">Fokus</span>
             <b>Mobile, Web &amp; AI Systems</b>
           </div>
           <div class="meta-item">
-            <span>Proyek Terindeks</span>
-            <b><span data-count="10">10</span> Aplikasi &amp; Repositori</b>
+            <span data-i18n="meta_indexed">Proyek Terindeks</span>
+            <b><span data-count="10">10</span> <span data-i18n="meta_apps">Aplikasi &amp; Repositori</span></b>
           </div>
           <div class="meta-item">
-            <span>Domain Induk</span>
+            <span data-i18n="meta_domain">Domain Induk</span>
             <b>raiwidartha.my.id</b>
           </div>
         </div>
@@ -1094,11 +1095,11 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="kicker">Direktori Karya &amp; Layanan</div>
+            <div class="kicker" data-i18n="sec_kicker">Direktori Karya &amp; Layanan</div>
             <h2>My Projects</h2>
           </div>
           <div class="filters" role="group" aria-label="Filter kategori proyek">
-            <button class="filter-btn active" type="button" data-filter="all">Semua (10)</button>
+            <button class="filter-btn active" type="button" data-filter="all" data-i18n="f_all">Semua (10)</button>
             <button class="filter-btn" type="button" data-filter="live">Live Web (2)</button>
             <button class="filter-btn" type="button" data-filter="private">Private App (3)</button>
             <button class="filter-btn" type="button" data-filter="public">Public Repo (5)</button>
@@ -1112,10 +1113,10 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
               </span>
               <span class="badge-live"><span class="pulse-dot" style="width:6px;height:6px"></span> Live</span>
-              <span>01 / Layanan Utama</span>
+              <span data-i18n="p1_sub">01 / Layanan Utama</span>
             </div>
             <h3>SubGate</h3>
-            <p>
+            <p data-i18n="p1_desc">
               Portal langganan &amp; akses API berbasis masa aktif dan kuota dengan panel pengguna, monitoring pemakaian, serta pembayaran QRIS otomatis.
             </p>
             <div class="stack-list">
@@ -1127,7 +1128,7 @@
           </div>
           <div class="featured-box">
             <span class="url-preview">https://subgate.web.id</span>
-            <a class="btn primary" href="https://subgate.web.id" target="_blank" rel="noopener">Kunjungi SubGate <span class="arr">&nearr;</span></a>
+            <a class="btn primary" href="https://subgate.web.id" target="_blank" rel="noopener"><span data-i18n="p1_cta">Kunjungi SubGate</span> <span class="arr">&nearr;</span></a>
           </div>
         </article>
 
@@ -1142,7 +1143,7 @@
                 <span class="badge-live"><span class="pulse-dot" style="width:6px;height:6px"></span> Live</span>
               </div>
               <h3>Strict Quiz Web</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p2_desc">
                 Platform ujian dan kuis online ketat berbasis web. Dilengkapi kontrol sesi ujian, deteksi perpindahan tab/fullscreen, dan manajemen soal terpusat.
               </p>
             </div>
@@ -1154,7 +1155,7 @@
               </div>
               <div class="proj-foot">
                 <span class="proj-num">quizapp.raiwidartha.my.id</span>
-                <a class="proj-link" href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener">Masuk &nearr;</a>
+                <a class="proj-link" href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener"><span data-i18n="btn_open">Masuk</span> &nearr;</a>
               </div>
             </div>
           </article>
@@ -1169,7 +1170,7 @@
                 <span class="badge-priv">Private</span>
               </div>
               <h3>VoxLuna-AI (v1.16.11)</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p3_desc">
                 Pelatih percakapan &amp; vokal bahasa Inggris berbasis AI: 10 persona AI interaktif, streaming STT bebas race-condition, cached TTS zero-latency, 10K kosakata, dan 50K kuis grammar.
               </p>
             </div>
@@ -1180,8 +1181,8 @@
                 <span class="tag">Google Gemini</span>
               </div>
               <div class="proj-foot">
-                <span class="proj-num">4 Screenshot</span>
-                <button class="proj-link" type="button" data-preview="voxluna">Lihat Preview</button>
+                <span class="proj-num">4 Screenshots</span>
+                <button class="proj-link" type="button" data-preview="voxluna" data-i18n="btn_preview">Lihat Preview</button>
               </div>
             </div>
           </article>
@@ -1196,7 +1197,7 @@
                 <span class="badge-priv">Private</span>
               </div>
               <h3>Kakao Assistant</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p4_desc">
                 Smart Cocoa AI Advisor: diagnosis computer vision untuk hama penggerek buah kakao (PBK), busuk buah &amp; VSD, panduan dosis pestisida/pupuk, serta pemantauan sanitasi kebun.
               </p>
             </div>
@@ -1207,8 +1208,8 @@
                 <span class="tag">Google Gemini</span>
               </div>
               <div class="proj-foot">
-                <span class="proj-num">5 Screenshot</span>
-                <button class="proj-link" type="button" data-preview="kakao">Lihat Preview</button>
+                <span class="proj-num">5 Screenshots</span>
+                <button class="proj-link" type="button" data-preview="kakao" data-i18n="btn_preview">Lihat Preview</button>
               </div>
             </div>
           </article>
@@ -1223,7 +1224,7 @@
                 <span class="badge-priv">Private</span>
               </div>
               <h3>AsistenTaniPintar</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p5_desc">
                 Asisten AI khusus tanaman padi: diagnosis penyakit &amp; hama multimodal lewat foto daun/batang (Kresek, Blas, WBC, Sundep), dosis kuratif otomatis, dan jadwal pemupukan berimbang.
               </p>
             </div>
@@ -1234,8 +1235,8 @@
                 <span class="tag">Google Gemini</span>
               </div>
               <div class="proj-foot">
-                <span class="proj-num">4 Screenshot</span>
-                <button class="proj-link" type="button" data-preview="tani">Lihat Preview</button>
+                <span class="proj-num">4 Screenshots</span>
+                <button class="proj-link" type="button" data-preview="tani" data-i18n="btn_preview">Lihat Preview</button>
               </div>
             </div>
           </article>
@@ -1250,7 +1251,7 @@
                 <span class="badge-pub">Public</span>
               </div>
               <h3>Mi TV Debloat &amp; Clean Launcher</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p6_desc">
                 Otomasi debloat Xiaomi Mi TV A2 55&quot; dan launcher ringan dengan dock 5 kolom, kalender hari raya Hindu Bali, cuaca Open-Meteo, serta kontras wallpaper adaptif.
               </p>
             </div>
@@ -1277,7 +1278,7 @@
                 <span class="badge-pub">Public</span>
               </div>
               <h3>KMS_SAWIT</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p7_desc">
                 Mobile Knowledge Management System untuk perkebunan kelapa sawit: panduan budidaya, katalog identifikasi Ganoderma &amp; hama, serta referensi agronomi siap offline.
               </p>
             </div>
@@ -1303,7 +1304,7 @@
                 <span class="badge-pub">Public</span>
               </div>
               <h3>S.A.R (SiloPlus)</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p8_desc">
                 Platform layanan rumah sakit &amp; klinik: orkestrasi antrean rawat jalan, jadwal konsultasi dokter real-time, rekam medis digital, dan alur farmasi terintegrasi.
               </p>
             </div>
@@ -1330,7 +1331,7 @@
                 <span class="badge-pub">Public</span>
               </div>
               <h3>Cash-Flow</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p9_desc">
                 Aplikasi web buku kas &amp; pelacakan inventaris: rekonsiliasi saldo debit/kredit otomatis real-time, valuasi stok, filter transaksi, dan ekspor laporan keuangan.
               </p>
             </div>
@@ -1356,7 +1357,7 @@
                 <span class="badge-pub">Public</span>
               </div>
               <h3>SCB-WEB</h3>
-              <p class="proj-desc">
+              <p class="proj-desc" data-i18n="p10_desc">
                 Portal publikasi artikel digital berbasis Jamstack SSG dengan pemodelan konten headless CMS, optimasi aset responsif, dan distribusi edge CDN.
               </p>
             </div>
@@ -1380,8 +1381,8 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="kicker">Teknologi</div>
-            <h2>Tech Stack &amp; Ekosistem</h2>
+            <div class="kicker" data-i18n="tech_kicker">Teknologi</div>
+            <h2>Tech Stack &amp; Ecosystem</h2>
           </div>
         </div>
         <div class="tech-groups">
@@ -1426,22 +1427,22 @@
       <canvas class="seg-canvas" id="rippleCanvas" aria-hidden="true"></canvas>
       <div class="wrap about-grid">
         <div class="reveal" data-anim="left">
-          <div class="kicker">Tentang</div>
-          <h2>Membangun sistem yang dipakai langsung.</h2>
-          <p style="color:var(--muted);margin:14px 0 0">
+          <div class="kicker" data-i18n="about_kicker">Tentang</div>
+          <h2 data-i18n="about_title">Membangun sistem yang dipakai langsung.</h2>
+          <p style="color:var(--muted);margin:14px 0 0" data-i18n="about_body">
             Fokus di pengembangan aplikasi mobile, web backend, dan integrasi AI. Topik diskusi: Flutter, Python/FastAPI, Laravel, arsitektur perangkat lunak, dan basis data.
           </p>
         </div>
         <div class="spot-card contact-list reveal" data-anim="right" style="--d:80ms">
           <div class="contact-row">
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Nama</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <em style="font-style:normal" data-i18n="c_name">Nama</em></span>
             <b>Rai Widartha Kesuma</b>
           </div>
           <div class="contact-row">
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email</span>
             <div>
               <a href="mailto:widarthakesuma@gmail.com">widarthakesuma@gmail.com</a>
-              <button class="copy-btn" id="copyEmailBtn" type="button">Salin</button>
+              <button class="copy-btn" id="copyEmailBtn" type="button" data-i18n="btn_copy">Salin</button>
             </div>
           </div>
           <div class="contact-row">
@@ -1453,7 +1454,7 @@
             <a href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">linkedin.com/in/raiwidartha</a>
           </div>
           <div class="contact-row">
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Lokasi</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <em style="font-style:normal" data-i18n="c_loc">Lokasi</em></span>
             <b>Bali, Indonesia</b>
           </div>
         </div>
@@ -1501,9 +1502,88 @@
     const toggle = document.getElementById("themeToggle");
     function setTheme(t) {
       html.setAttribute("data-theme", t);
-      toggle.textContent = t === "dark" ? "Tema: Gelap" : "Tema: Terang";
+      updateThemeLabel();
       try { localStorage.setItem("rwk_theme_v2", t); } catch {}
     }
+    function updateThemeLabel() {
+      const dark = html.getAttribute("data-theme") !== "light";
+      const isEn = currentLang === "en";
+      toggle.textContent = isEn ? (dark ? "Theme: Dark" : "Theme: Light") : (dark ? "Tema: Gelap" : "Tema: Terang");
+    }
+
+    const I18N = {
+      id: {
+        nav_projects: "Proyek", nav_stack: "Stack", nav_profile: "Profil",
+        hero_lead: "Merancang dan membangun aplikasi web, mobile, sistem ujian, serta tooling berbasis AI. Halaman ini menjadi direktori proyek aktif maupun open-source.",
+        cta_subgate: "Buka SubGate", cta_projects: "Lihat Proyek",
+        meta_focus: "Fokus", meta_indexed: "Proyek Terindeks", meta_apps: "Aplikasi & Repositori", meta_domain: "Domain Induk",
+        sec_kicker: "Direktori Karya & Layanan", f_all: "Semua (10)",
+        p1_sub: "01 / Layanan Utama", p1_cta: "Kunjungi SubGate",
+        p1_desc: "Portal langganan & akses API berbasis masa aktif dan kuota dengan panel pengguna, monitoring pemakaian, serta pembayaran QRIS otomatis.",
+        p2_desc: "Platform ujian dan kuis online ketat berbasis web. Dilengkapi kontrol sesi ujian, deteksi perpindahan tab/fullscreen, dan manajemen soal terpusat.",
+        p3_desc: "Pelatih percakapan & vokal bahasa Inggris berbasis AI: 10 persona AI interaktif, streaming STT bebas race-condition, cached TTS zero-latency, 10K kosakata, dan 50K kuis grammar.",
+        p4_desc: "Smart Cocoa AI Advisor: diagnosis computer vision untuk hama penggerek buah kakao (PBK), busuk buah & VSD, panduan dosis pestisida/pupuk, serta pemantauan sanitasi kebun.",
+        p5_desc: "Asisten AI khusus tanaman padi: diagnosis penyakit & hama multimodal lewat foto daun/batang (Kresek, Blas, WBC, Sundep), dosis kuratif otomatis, dan jadwal pemupukan berimbang.",
+        p6_desc: "Otomasi debloat Xiaomi Mi TV A2 55\" dan launcher ringan dengan dock 5 kolom, kalender hari raya Hindu Bali, cuaca Open-Meteo, serta kontras wallpaper adaptif.",
+        p7_desc: "Mobile Knowledge Management System untuk perkebunan kelapa sawit: panduan budidaya, katalog identifikasi Ganoderma & hama, serta referensi agronomi siap offline.",
+        p8_desc: "Platform layanan rumah sakit & klinik: orkestrasi antrean rawat jalan, jadwal konsultasi dokter real-time, rekam medis digital, dan alur farmasi terintegrasi.",
+        p9_desc: "Aplikasi web buku kas & pelacakan inventaris: rekonsiliasi saldo debit/kredit otomatis real-time, valuasi stok, filter transaksi, dan ekspor laporan keuangan.",
+        p10_desc: "Portal publikasi artikel digital berbasis Jamstack SSG dengan pemodelan konten headless CMS, optimasi aset responsif, dan distribusi edge CDN.",
+        btn_open: "Masuk", btn_preview: "Lihat Preview",
+        tech_kicker: "Teknologi", about_kicker: "Tentang",
+        about_title: "Membangun sistem yang dipakai langsung.",
+        about_body: "Fokus di pengembangan aplikasi mobile, web backend, dan integrasi AI. Topik diskusi: Flutter, Python/FastAPI, Laravel, arsitektur perangkat lunak, dan basis data.",
+        c_name: "Nama", c_loc: "Lokasi", btn_copy: "Salin"
+      },
+      en: {
+        nav_projects: "Projects", nav_stack: "Stack", nav_profile: "Profile",
+        hero_lead: "Designing and building web applications, mobile apps, online exam systems, and AI-powered tooling. An index of active and open-source projects.",
+        cta_subgate: "Open SubGate", cta_projects: "View Projects",
+        meta_focus: "Focus", meta_indexed: "Indexed Projects", meta_apps: "Apps & Repositories", meta_domain: "Primary Domain",
+        sec_kicker: "Works & Services Index", f_all: "All (10)",
+        p1_sub: "01 / Featured Service", p1_cta: "Visit SubGate",
+        p1_desc: "API access and subscription portal based on active duration and quota, featuring a user dashboard, usage monitoring, and automated QRIS payments.",
+        p2_desc: "Strict web-based online exam and quiz platform featuring session integrity controls, tab-switch and fullscreen detection, and centralized question management.",
+        p3_desc: "AI-powered English vocal and conversational coach: 10 interactive AI personas, race-free streaming STT, zero-latency cached TTS, 10K vocabulary, and 50K grammar quizzes.",
+        p4_desc: "Smart Cocoa AI Advisor: computer vision diagnosis for cocoa pod borer (PBK), black pod rot & VSD, pesticide/fertilizer dosage guides, and farm sanitation tracking.",
+        p5_desc: "Specialized rice crop AI assistant: multimodal pest & disease diagnosis via leaf/stem photos (Kresek, Blas, BPH, Stem Borer), curative dosages, and fertilization schedules.",
+        p6_desc: "Xiaomi Mi TV A2 55\" debloat automation and lightweight launcher with a 5-column dock, Balinese calendar, Open-Meteo weather, and adaptive wallpaper contrast.",
+        p7_desc: "Mobile Knowledge Management System for oil palm plantations: cultivation guides, Ganoderma & pest identification catalog, and offline-ready agronomy reference.",
+        p8_desc: "Hospital & clinic service platform: outpatient queue orchestration, real-time doctor scheduling, digital medical records, and integrated pharmacy workflow.",
+        p9_desc: "Financial ledger & inventory tracking web app: real-time automated debit/credit reconciliation, stock valuation, transaction filters, and financial exports.",
+        p10_desc: "Digital article publishing portal built with Jamstack SSG, headless CMS content modeling, responsive asset optimization, and edge CDN delivery.",
+        btn_open: "Open App", btn_preview: "Preview",
+        tech_kicker: "Technology", about_kicker: "About",
+        about_title: "Building systems built for real use.",
+        about_body: "Focused on mobile development, web backends, and AI integration. Open to discussing Flutter, Python/FastAPI, Laravel, software architecture, and databases.",
+        c_name: "Name", c_loc: "Location", btn_copy: "Copy"
+      }
+    };
+    const FLAGS = {
+      id: '<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" style="border-radius:2px"><rect width="16" height="6" fill="#dc2626"/><rect y="6" width="16" height="6" fill="#ffffff"/></svg><span>ID</span>',
+      en: '<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" style="border-radius:2px"><rect width="16" height="12" fill="#b91c1c"/><rect y="1.7" width="16" height="1.7" fill="#fff"/><rect y="5.1" width="16" height="1.7" fill="#fff"/><rect y="8.5" width="16" height="1.7" fill="#fff"/><rect width="7" height="6.8" fill="#1d4ed8"/></svg><span>EN</span>'
+    };
+    const langBtn = document.getElementById("langToggle");
+    let currentLang = (() => { try { return localStorage.getItem("rwk_lang") === "en" ? "en" : "id"; } catch { return "id"; } })();
+    function setLang(l) {
+      currentLang = l === "en" ? "en" : "id";
+      html.setAttribute("lang", currentLang);
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      if (langBtn) langBtn.innerHTML = FLAGS[currentLang];
+      const cmdIn = document.getElementById("cmdInput");
+      if (cmdIn) cmdIn.placeholder = currentLang === "en" ? "Search projects, open app, or switch theme..." : "Cari proyek, buka app, atau ganti tema...";
+      const closeBtn = document.getElementById("closeModal");
+      if (closeBtn) closeBtn.innerHTML = (currentLang === "en" ? "Close" : "Tutup") + " &times;";
+      updateThemeLabel();
+      try { localStorage.setItem("rwk_lang", currentLang); } catch {}
+    }
+    langBtn?.addEventListener("click", () => setLang(currentLang === "id" ? "en" : "id"));
+    setLang(currentLang);
+
     const saved = (() => { try { return localStorage.getItem("rwk_theme_v2"); } catch { return null; } })();
     setTheme(saved === "light" ? "light" : "dark");
     toggle.addEventListener("click", () => {
