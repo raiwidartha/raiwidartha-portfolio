@@ -353,13 +353,15 @@
       font-family: var(--mono);
       font-size: 12.5px;
       line-height: 1.75;
-      min-height: 186px;
+      min-height: 176px;
       color: var(--ink);
     }
-    .term-cmd { color: var(--accent); margin-bottom: 8px; }
-    .term-out { color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .term-cmd { color: var(--accent); margin-bottom: 10px; }
+    .term-out { color: var(--muted); display: grid; gap: 6px; }
+    .term-row { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+    .term-row b { color: var(--ink); font-weight: 600; min-width: 78px; flex-shrink: 0; }
+    .term-row span, .term-row a { text-align: right; min-width: 0; overflow-wrap: anywhere; }
     .term-out a { color: var(--sky); text-decoration: underline; }
-    .term-out b { color: var(--ink); font-weight: 600; }
 
     .meta-strip {
       display: grid;
@@ -1101,13 +1103,15 @@
       font-family: var(--mono);
       font-size: 12.5px;
       line-height: 1.75;
-      min-height: 186px;
+      min-height: 176px;
       color: var(--ink);
     }
-    .term-cmd { color: var(--accent); margin-bottom: 8px; }
-    .term-out { color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .term-cmd { color: var(--accent); margin-bottom: 10px; }
+    .term-out { color: var(--muted); display: grid; gap: 6px; }
+    .term-row { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+    .term-row b { color: var(--ink); font-weight: 600; min-width: 78px; flex-shrink: 0; }
+    .term-row span, .term-row a { text-align: right; min-width: 0; overflow-wrap: anywhere; }
     .term-out a { color: var(--sky); text-decoration: underline; }
-    .term-out b { color: var(--ink); font-weight: 600; }
 
     .meta-strip { grid-template-columns: 1fr; gap: 12px; }
       .featured { grid-template-columns: 1fr; padding: 22px; }
@@ -1126,6 +1130,12 @@
       .nav { gap: 8px; flex-shrink: 0; }
       .nav .hide-xs, #cmdOpenBtn { display: none; }
       .theme-btn { padding: 6px 9px; font-size: 11.5px; white-space: nowrap; }
+      .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .hero-actions .btn { width: 100%; justify-content: center; padding: 10px 12px; font-size: 13px; }
+      .term-bar { padding: 10px 12px; }
+      .term-tab { padding: 3px 6px; font-size: 10.5px; }
+      .term-body { padding: 14px; font-size: 11.5px; min-height: 0; }
+      .term-row b { min-width: 64px; }
       .proj-foot { flex-direction: column; align-items: stretch; gap: 10px; }
       .proj-link { width: 100%; padding: 10px 14px; }
       .modal { padding: 16px; }
@@ -1998,20 +2008,20 @@
       status: {
         cmd: "$ rai --status",
         html: () => currentLang === "en"
-          ? `<b>handle</b>   : raiwidartha\n<b>location</b> : Bali, Indonesia\n<b>projects</b> : 10 indexed (2 live, 3 private, 5 oss)\n<b>focus</b>    : Mobile, Web &amp; AI Systems`
-          : `<b>handle</b>   : raiwidartha\n<b>lokasi</b>   : Bali, Indonesia\n<b>proyek</b>   : 10 terindeks (2 live, 3 private, 5 oss)\n<b>fokus</b>    : Mobile, Web &amp; AI Systems`
+          ? `<div class="term-row"><b>handle</b><span>raiwidartha</span></div><div class="term-row"><b>location</b><span>Bali, Indonesia</span></div><div class="term-row"><b>projects</b><span>10 (2 live, 3 priv, 5 oss)</span></div><div class="term-row"><b>focus</b><span>Mobile, Web &amp; AI</span></div>`
+          : `<div class="term-row"><b>handle</b><span>raiwidartha</span></div><div class="term-row"><b>lokasi</b><span>Bali, Indonesia</span></div><div class="term-row"><b>proyek</b><span>10 (2 live, 3 priv, 5 oss)</span></div><div class="term-row"><b>fokus</b><span>Mobile, Web &amp; AI</span></div>`
       },
       live: {
         cmd: "$ rai projects --live",
-        html: () => `<b>01</b> <a href="https://subgate.web.id" target="_blank" rel="noopener">https://subgate.web.id</a>       [LIVE]\n<b>02</b> <a href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener">https://quizapp.raiwidartha.my.id</a> [LIVE]`
+        html: () => `<div class="term-row"><b>01 LIVE</b><a href="https://subgate.web.id" target="_blank" rel="noopener">subgate.web.id</a></div><div class="term-row"><b>02 LIVE</b><a href="https://quizapp.raiwidartha.my.id/login" target="_blank" rel="noopener">quizapp.raiwidartha.my.id</a></div>`
       },
       stack: {
         cmd: "$ rai stack --list",
-        html: () => `<b>mobile</b>   : Flutter, Dart, Kotlin, React Native\n<b>backend</b>  : Laravel 12, Django, FastAPI, Node.js\n<b>ai</b>       : Google Gemini, STT/TTS, Vision`
+        html: () => `<div class="term-row"><b>mobile</b><span>Flutter, Kotlin, RN</span></div><div class="term-row"><b>backend</b><span>Laravel, Django, FastAPI</span></div><div class="term-row"><b>ai</b><span>Gemini, STT/TTS, Vision</span></div>`
       },
       contact: {
         cmd: "$ rai contact",
-        html: () => `<b>email</b>    : widarthakesuma@gmail.com\n<b>github</b>   : <a href="https://github.com/raiwidartha" target="_blank" rel="noopener">github.com/raiwidartha</a>\n<b>linkedin</b> : <a href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">linkedin.com/in/raiwidartha</a>`
+        html: () => `<div class="term-row"><b>email</b><span>widarthakesuma@gmail.com</span></div><div class="term-row"><b>github</b><a href="https://github.com/raiwidartha" target="_blank" rel="noopener">github.com/raiwidartha</a></div><div class="term-row"><b>linkedin</b><a href="https://www.linkedin.com/in/raiwidartha" target="_blank" rel="noopener">linkedin.com/in/raiwidartha</a></div>`
       }
     };
     let activeTerm = "status";
