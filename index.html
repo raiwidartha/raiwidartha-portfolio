@@ -551,8 +551,7 @@
       gap: 16px;
     }
     @media (hover: hover) and (pointer: fine) {
-      .proj-card, .featured { transform-style: preserve-3d; will-change: transform; }
-      .proj-card > *, .featured > * { transform: translateZ(14px); }
+      .proj-card, .featured { will-change: transform; }
     }
     .proj-card:hover { box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.78); }
     .proj-card[hidden] { display: none; }
@@ -1784,14 +1783,21 @@
       requestAnimationFrame(tick);
     })();
 
-    // Cursor spotlight + real-time 3D tilt per card
+    // Cursor spotlight + butter-smooth rAF-lerped 3D tilt per card (no edge jitter)
     const canHover = !reduceMotion && !window.matchMedia("(hover: none), (pointer: coarse)").matches;
     document.querySelectorAll(".spot-card").forEach((card) => {
       const tiltable = card.classList.contains("proj-card") || card.classList.contains("featured");
-      if (canHover && tiltable) {
-        card.addEventListener("mouseenter", () => {
-          card.style.transition = "border-color .25s ease, box-shadow .25s ease";
-        });
+      let tRx = 0, tRy = 0, cRx = 0, cRy = 0, hovering = false, rafId = 0;
+      function animTilt() {
+        cRx += (tRx - cRx) * 0.14;
+        cRy += (tRy - cRy) * 0.14;
+        card.style.transform = `perspective(800px) rotateX(${cRx.toFixed(2)}deg) rotateY(${cRy.toFixed(2)}deg)`;
+        if (hovering || Math.abs(tRx - cRx) > 0.03 || Math.abs(tRy - cRy) > 0.03) {
+          rafId = requestAnimationFrame(animTilt);
+        } else {
+          card.style.transform = "";
+          rafId = 0;
+        }
       }
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -1800,15 +1806,18 @@
         card.style.setProperty("--mx", `${x}px`);
         card.style.setProperty("--my", `${y}px`);
         if (canHover && tiltable) {
-          const rx = ((y / rect.height) - 0.5) * -18;
-          const ry = ((x / rect.width) - 0.5) * 18;
-          card.style.transform = `perspective(680px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px) scale(1.015)`;
+          hovering = true;
+          tRx = Math.max(-7, Math.min(7, ((y / rect.height) - 0.5) * -13));
+          tRy = Math.max(-7, Math.min(7, ((x / rect.width) - 0.5) * 13));
+          if (!rafId) rafId = requestAnimationFrame(animTilt);
         }
       });
       if (canHover && tiltable) {
         card.addEventListener("mouseleave", () => {
-          card.style.transition = "border-color .25s ease, box-shadow .25s ease, transform .38s cubic-bezier(0.22, 1, 0.36, 1)";
-          card.style.transform = "";
+          hovering = false;
+          tRx = 0;
+          tRy = 0;
+          if (!rafId) rafId = requestAnimationFrame(animTilt);
         });
       }
     });
