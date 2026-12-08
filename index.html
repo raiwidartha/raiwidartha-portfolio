@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1096,7 +1096,7 @@
         <div class="section-head reveal">
           <div>
             <div class="kicker" data-i18n="sec_kicker">Direktori Karya &amp; Layanan</div>
-            <h2>My Projects</h2>
+            <h2 data-i18n="sec_title">My Projects</h2>
           </div>
           <div class="filters" role="group" aria-label="Filter kategori proyek">
             <button class="filter-btn active" type="button" data-filter="all" data-i18n="f_all">Semua (10)</button>
@@ -1517,7 +1517,7 @@
         hero_lead: "Merancang dan membangun aplikasi web, mobile, sistem ujian, serta tooling berbasis AI. Halaman ini menjadi direktori proyek aktif maupun open-source.",
         cta_subgate: "Buka SubGate", cta_projects: "Lihat Proyek",
         meta_focus: "Fokus", meta_indexed: "Proyek Terindeks", meta_apps: "Aplikasi & Repositori", meta_domain: "Domain Induk",
-        sec_kicker: "Direktori Karya & Layanan", f_all: "Semua (10)",
+        sec_kicker: "Direktori Karya & Layanan", sec_title: "Proyek Saya", f_all: "Semua (10)",
         p1_sub: "01 / Layanan Utama", p1_cta: "Kunjungi SubGate",
         p1_desc: "Portal langganan & akses API berbasis masa aktif dan kuota dengan panel pengguna, monitoring pemakaian, serta pembayaran QRIS otomatis.",
         p2_desc: "Platform ujian dan kuis online ketat berbasis web. Dilengkapi kontrol sesi ujian, deteksi perpindahan tab/fullscreen, dan manajemen soal terpusat.",
@@ -1540,7 +1540,7 @@
         hero_lead: "Designing and building web applications, mobile apps, online exam systems, and AI-powered tooling. An index of active and open-source projects.",
         cta_subgate: "Open SubGate", cta_projects: "View Projects",
         meta_focus: "Focus", meta_indexed: "Indexed Projects", meta_apps: "Apps & Repositories", meta_domain: "Primary Domain",
-        sec_kicker: "Works & Services Index", f_all: "All (10)",
+        sec_kicker: "Works & Services Index", sec_title: "My Projects", f_all: "All (10)",
         p1_sub: "01 / Featured Service", p1_cta: "Visit SubGate",
         p1_desc: "API access and subscription portal based on active duration and quota, featuring a user dashboard, usage monitoring, and automated QRIS payments.",
         p2_desc: "Strict web-based online exam and quiz platform featuring session integrity controls, tab-switch and fullscreen detection, and centralized question management.",
@@ -1564,9 +1564,9 @@
       en: '<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" style="border-radius:2px"><rect width="16" height="12" fill="#b91c1c"/><rect y="1.7" width="16" height="1.7" fill="#fff"/><rect y="5.1" width="16" height="1.7" fill="#fff"/><rect y="8.5" width="16" height="1.7" fill="#fff"/><rect width="7" height="6.8" fill="#1d4ed8"/></svg><span>EN</span>'
     };
     const langBtn = document.getElementById("langToggle");
-    let currentLang = (() => { try { return localStorage.getItem("rwk_lang") === "en" ? "en" : "id"; } catch { return "id"; } })();
+    let currentLang = (() => { try { return localStorage.getItem("rwk_lang_v2") === "id" ? "id" : "en"; } catch { return "en"; } })();
     function setLang(l) {
-      currentLang = l === "en" ? "en" : "id";
+      currentLang = l === "id" ? "id" : "en";
       html.setAttribute("lang", currentLang);
       const dict = I18N[currentLang];
       document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1579,7 +1579,7 @@
       const closeBtn = document.getElementById("closeModal");
       if (closeBtn) closeBtn.innerHTML = (currentLang === "en" ? "Close" : "Tutup") + " &times;";
       updateThemeLabel();
-      try { localStorage.setItem("rwk_lang", currentLang); } catch {}
+      try { localStorage.setItem("rwk_lang_v2", currentLang); } catch {}
     }
     langBtn?.addEventListener("click", () => setLang(currentLang === "id" ? "en" : "id"));
     setLang(currentLang);
